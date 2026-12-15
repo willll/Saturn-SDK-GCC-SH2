@@ -1,0 +1,70 @@
+sh: build libgcc for SH1 (-m1 multilib)
+
+With an m1 multilib the driver passes --isa=sh to gas, which rejects
+SH2 instructions.  Two pieces of libgcc used them, so libgcc failed to
+build ("Error: opcode not valid for this cpu variant"):
+
+- CRT_CALL_STATIC_FUNCTION (sh.h), used by crtbegin.o, crtend.o and
+  crtbeginS.o, calls the .init/.fini function with braf.  For SH1, jump
+  to its absolute address with jmp @r1 instead; the rest of the sequence
+  (mova of the return label into pr in the delay slot) is unchanged.
+  SH2 and later keep the braf version.
+
+- __movmem_i4_even, __movmem_i4_odd and __movmemSI12_i4 (lib1funcs.S)
+  use dt, bt/s and bf/s.  GCC only calls them for SH4
+  (sh_expand_block_move checks TARGET_HARD_SH4), so leave them out of
+  SH1 libgcc.
+
+The other lib1funcs.S routines, crt1.S, crti.S and crtn.S already
+assemble for SH1.
+
+gcc/ChangeLog:
+
+	* config/sh/sh.h (CRT_CALL_STATIC_FUNCTION): Use jmp instead of
+	braf for __sh1__.
+
+libgcc/ChangeLog:
+
+	* config/sh/lib1funcs.S (L_movmem_i4): Skip for __sh1__.
+
+--- a/gcc-14.3.0/gcc/config/sh/sh.h
++++ b/gcc-14.3.0/gcc/config/sh/sh.h
+@@ -1863,6 +1863,18 @@
+ #if (defined CRT_BEGIN || defined CRT_END)
+ /* SH constant pool breaks the devices in crtstuff.c to control section
+    in where code resides.  We have to write it as asm code.  */
++#ifdef __sh1__
++/* SH1 has no braf: jump to the absolute address instead.  */
++#define CRT_CALL_STATIC_FUNCTION(SECTION_OP, FUNC) \
++   asm (SECTION_OP "\n\
++	mov.l	1f,r1\n\
++	mova	2f,r0\n\
++	jmp	@r1\n\
++	lds	r0,pr\n\
++0:	.p2align 2\n\
++1:	.long	" USER_LABEL_PREFIX #FUNC "\n\
++2:\n" TEXT_SECTION_ASM_OP);
++#else
+ #define CRT_CALL_STATIC_FUNCTION(SECTION_OP, FUNC) \
+    asm (SECTION_OP "\n\
+ 	mov.l	1f,r1\n\
+@@ -1872,6 +1884,7 @@
+ 0:	.p2align 2\n\
+ 1:	.long	" USER_LABEL_PREFIX #FUNC " - 0b\n\
+ 2:\n" TEXT_SECTION_ASM_OP);
++#endif /* __sh1__ */
+ #endif /* (defined CRT_BEGIN || defined CRT_END) */
+ 
+ #endif /* ! GCC_SH_H */
+--- a/gcc-14.3.0/libgcc/config/sh/lib1funcs.S
++++ b/gcc-14.3.0/libgcc/config/sh/lib1funcs.S
+@@ -893,7 +893,8 @@
+ 	ENDFUNC(GLOBAL(movmem))
+ #endif
+ 
+-#ifdef L_movmem_i4
++/* SH2 code (dt, bt/s), only called for SH4: skip it where gas rejects it.  */
++#if defined (L_movmem_i4) && !defined (__sh1__)
+ 	.text
+ 	.global	GLOBAL(movmem_i4_even)
+ 	.global	GLOBAL(movmem_i4_odd)

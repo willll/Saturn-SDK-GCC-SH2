@@ -23,6 +23,10 @@
 This is an optimised version of the GCC C compiler for Hitachi SuperH SH-2
 microprocessors.
 
+SH-2 is the default. The toolchain also ships SH-1 libraries (libgcc,
+newlib, libstdc++), for the SH7034 of the Saturn's CD block: compile and
+link with `-m1` to use them. `sh2eb-elf-gcc -print-multi-lib` lists both.
+
 ## Building
 
 ### Docker Builds

@@ -62,7 +62,6 @@ redirect_output $SRCDIR/gcc-${GCCVER}${GCCREV}/configure \
     --disable-shared \
     --program-prefix="${PROGRAM_PREFIX}" \
     --with-newlib \
-    --disable-multilib \
     --disable-libgcj \
     --without-included-gettext \
     --disable-libstdcxx \

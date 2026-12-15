@@ -344,8 +344,13 @@ SH-2 is limited to `-mdiv=call-div1`.
 | 12.4 | 0001, 0002, 0003, 0004, 0005, 0006, 0008 | yes (0004) | yes | yes |
 | 11.3.0, 13.2.0, 14.1.0 `_deprecated` | 0005, 0006 | – | – | yes |
 | 12.2.0, 12.3.0 `_deprecated` | 0005, 0006, 0008 | – | – | yes |
-| 14.3 | 0001, 0002, 0003, 0004, 0005, 0006 | yes (0004) | yes | yes |
+| 14.3 | 0001, 0002, 0003, 0004, 0005, 0006, 0011 | yes (0004) | yes | yes |
 | 15.1, 15.2, master, 15.3, 16.1, 16.2 | 0001, 0003, 0005, 0006, 0007 | yes (upstream) | yes | yes |
+
+0011 (14.3 only for now) lets libgcc build for the SH-1 (`-m1`) multilib:
+crtbegin/crtend call .init/.fini functions with jmp instead of braf, and
+__movmem_i4 (dt, bt/s; only called for SH-4) is left out. The SH-2 code
+is unchanged.
 
 0008 (12.x only) is the upstream GCC 13 fix for sh_treg_combine's
 predicate prototypes: without it, a GCC 12 cc1 built with a recent host

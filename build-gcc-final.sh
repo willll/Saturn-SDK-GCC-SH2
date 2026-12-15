@@ -57,7 +57,6 @@ redirect_output $SRCDIR/gcc-${GCCVER}${GCCREV}/configure \
     --with-gnu-ld \
     --disable-shared \
     --disable-threads \
-    --disable-multilib \
     --disable-libmudflap \
     --enable-libssp \
     --enable-lto \

@@ -30,8 +30,10 @@ export TARGETMACH=sh-coff
 export OBJFORMAT=COFF
 
 export BINUTILS_CFLAGS="-s"
-export GCC_BOOTSTRAP_FLAGS="--with-cpu=m2"
-export GCC_FINAL_FLAGS="--with-cpu=m2 --with-sysroot=$SYSROOTDIR"
+# SH-2 default libraries plus an m1 (SH-1) multilib; big endian only (no ml libraries)
+export GCC_MULTILIB_FLAGS="--with-multilib-list=m1,m2 --with-endian=big"
+export GCC_BOOTSTRAP_FLAGS="--with-cpu=m2 $GCC_MULTILIB_FLAGS"
+export GCC_FINAL_FLAGS="--with-cpu=m2 $GCC_MULTILIB_FLAGS --with-sysroot=$SYSROOTDIR"
 export QTIFWDIR=./installer
 
 source versions.sh
