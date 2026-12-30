@@ -16,7 +16,7 @@ so cycle counts are relative indications, not real-hardware timings.
 | 1 | ivopts: post-increment loads (PR113779) | Applied, GCC patch 0001 | Pointer loops use `mov.l @rN+` instead of 4 instructions per load |
 | 2 | postreload: fold add into load (PR52049) | Applied up to 14.x, patch 0002 | `add #12,r1; mov.l @r1,r1` becomes `mov.l @(12,r1),r1`; not needed from GCC 15 |
 | 3 | auto-inc-dec: increment chains (PR50749) | Applied, patch 0003 | One instruction less per consecutive access; post-increment and pre-decrement chains |
-| 4 | libgcc soft-float: fp-bit → soft-fp | Applied up to 14.3, patch 0004; upstream from GCC 15 | Float/double ops 1.4×–3.3× faster, exact rounding; +1.5 to +9.6 KB |
+| 4 | libgcc soft-float: fp-bit → soft-fp | Applied up to 14.4, patch 0004; upstream from GCC 15 | Float/double ops 1.4×–3.3× faster, exact rounding; +1.5 to +9.6 KB |
 | 5 | Section-built newlib + libgcc | Applied on every maintained branch | −9% to −27% `.text` with `--gc-sections` |
 | 6 | Linker relaxation (`-mrelax`) | Fixed in binutils, opt-in | Was miscompiling; now correct; saves 0.2–0.7% `.text` |
 | 7 | Link-time optimisation (`-flto`) | Rejected | 0 to −0.65% `.text`, no speed change |
@@ -50,7 +50,7 @@ patch only grants the post-increment cost when the address is valid.
 `add #12,r1; mov.l @r1,r1` becomes `mov.l @(12,r1),r1`.
 
 - Patch: `0002-postreload-fold-add-into-last-load-PR52049.patch`
-- Branches: 4.9.4 to 14.3.
+- Branches: 4.9.4 to 14.4.
 - Not ported to GCC 15 and 16: their new late_combine pass already does
   this, and the patch changes zero torture outputs there.
 
@@ -95,7 +95,7 @@ soft-fp, with an SH-specific `sfp-machine.h` (uses `dmulu.l` and
 - Cost: +1.5 KB `.text` for a program using float add, mul and compare;
   +9.6 KB for one using every operation.
 - Patch: `patches/gcc/<version>/0004-libgcc-sh-use-soft-fp-instead-of-fp-bit.patch`
-  on 4.9.4 to 14.3. On each, the IEEE torture tests give the same
+  on 4.9.4 to 14.4. On each, the IEEE torture tests give the same
   results and the differential test matches the host bit for bit.
 - GCC 15 and later already use soft-fp for SH (upstream, PR target/29845,
   with the same division routine), so they need no patch.
@@ -344,10 +344,10 @@ SH-2 is limited to `-mdiv=call-div1`.
 | 12.4 | 0001, 0002, 0003, 0004, 0005, 0006, 0008 | yes (0004) | yes | yes |
 | 11.3.0, 13.2.0, 14.1.0 `_deprecated` | 0005, 0006 | – | – | yes |
 | 12.2.0, 12.3.0 `_deprecated` | 0005, 0006, 0008 | – | – | yes |
-| 14.3 | 0001, 0002, 0003, 0004, 0005, 0006, 0011 | yes (0004) | yes | yes |
-| 15.1, 15.2, master, 15.3, 16.1, 16.2 | 0001, 0003, 0005, 0006, 0007 | yes (upstream) | yes | yes |
+| 14.3, 14.4, master | 0001, 0002, 0003, 0004, 0005, 0006, 0011 | yes (0004) | yes | yes |
+| 15.1, 15.2, 15.3, 16.1, 16.2 | 0001, 0003, 0005, 0006, 0007 | yes (upstream) | yes | yes |
 
-0011 (14.3 only for now) lets libgcc build for the SH-1 (`-m1`) multilib:
+0011 (14.3, 14.4 and master only for now) lets libgcc build for the SH-1 (`-m1`) multilib:
 crtbegin/crtend call .init/.fini functions with jmp instead of braf, and
 __movmem_i4 (dt, bt/s; only called for SH-4) is left out. The SH-2 code
 is unchanged.
