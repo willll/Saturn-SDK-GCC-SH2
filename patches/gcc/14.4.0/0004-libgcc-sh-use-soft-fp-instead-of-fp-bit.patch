@@ -49,8 +49,8 @@ libgcc/ChangeLog:
 	instead of fp-bit.
 	* config/sh/sfp-machine.h: New file.
 
---- a/gcc-14.3.0/libgcc/config.host
-+++ b/gcc-14.3.0/libgcc/config.host
+--- a/gcc-14.4.0/libgcc/config.host
++++ b/gcc-14.4.0/libgcc/config.host
 @@ -1407,7 +1407,7 @@
  	md_unwind_header=s390/tpf-unwind.h
  	;;
@@ -61,7 +61,7 @@ libgcc/ChangeLog:
  		libic_invalidate_array_4-100.a \
  		libic_invalidate_array_4-200.a \
 --- /dev/null
-+++ b/gcc-14.3.0/libgcc/config/sh/sfp-machine.h
++++ b/gcc-14.4.0/libgcc/config/sh/sfp-machine.h
 @@ -0,0 +1,86 @@
 +/* Soft-FP definitions for SuperH.
 +   Copyright (C) 2026 Free Software Foundation, Inc.

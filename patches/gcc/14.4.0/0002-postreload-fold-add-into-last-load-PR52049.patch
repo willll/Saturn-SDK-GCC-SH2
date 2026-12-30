@@ -26,8 +26,8 @@ gcc/ChangeLog:
 	delete the add when the use is inside a MEM of an insn that
 	overwrites the add's destination register.
 
---- a/gcc-14.3.0/gcc/postreload.cc
-+++ b/gcc-14.3.0/gcc/postreload.cc
+--- a/gcc-14.4.0/gcc/postreload.cc
++++ b/gcc-14.4.0/gcc/postreload.cc
 @@ -1008,10 +1008,15 @@
  	    break;
  

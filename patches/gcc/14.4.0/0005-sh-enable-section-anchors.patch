@@ -17,8 +17,8 @@ puts every variable in its own section.  Torture execute results are
 unchanged at -O1/-O2/-O3/-Os with and without the option.  Without
 -fsection-anchors the generated code is unchanged.
 
---- a/gcc-14.3.0/gcc/config/sh/sh.cc
-+++ b/gcc-14.3.0/gcc/config/sh/sh.cc
+--- a/gcc-14.4.0/gcc/config/sh/sh.cc
++++ b/gcc-14.4.0/gcc/config/sh/sh.cc
 @@ -380,6 +380,12 @@
  #undef TARGET_ASM_FUNCTION_EPILOGUE
  #define TARGET_ASM_FUNCTION_EPILOGUE sh_output_function_epilogue

@@ -38,8 +38,8 @@ patch against without it:
   -O1/-O2/-O3/-Os: no compile failure, no change of any run result,
   .text 0.003% to 0.027% smaller, cycles unchanged.
 
---- a/gcc-14.3.0/gcc/config/sh/sh-protos.h
-+++ b/gcc-14.3.0/gcc/config/sh/sh-protos.h
+--- a/gcc-14.4.0/gcc/config/sh/sh-protos.h
++++ b/gcc-14.4.0/gcc/config/sh/sh-protos.h
 @@ -260,6 +260,8 @@
  extern rtx_insn* sh_peephole_emit_move_insn (rtx dst, rtx src);
  
@@ -49,8 +49,8 @@ patch against without it:
  extern bool sh_recog_treg_set_expr (rtx op, machine_mode mode);
  
  /* Result value of sh_split_treg_set_expr.  Contains the first insn emitted
---- a/gcc-14.3.0/gcc/config/sh/sh.cc
-+++ b/gcc-14.3.0/gcc/config/sh/sh.cc
+--- a/gcc-14.4.0/gcc/config/sh/sh.cc
++++ b/gcc-14.4.0/gcc/config/sh/sh.cc
 @@ -12327,6 +12327,62 @@
    return result >= 0;
  }
@@ -114,8 +114,8 @@ patch against without it:
  /* Returns true when recog of a 'treg_set_expr' is currently in progress.
     This can be used as a condition for insn/split patterns to allow certain
     T bit setting patters only to be matched as sub expressions of other
---- a/gcc-14.3.0/gcc/config/sh/sh.md
-+++ b/gcc-14.3.0/gcc/config/sh/sh.md
+--- a/gcc-14.4.0/gcc/config/sh/sh.md
++++ b/gcc-14.4.0/gcc/config/sh/sh.md
 @@ -530,6 +530,50 @@
  		 (match_test "sh_cbranch_distance (insn, 4) == 2"))))
    [(eq_attr "cond_delay_slot" "yes") (nil) (nil)])

@@ -27,8 +27,8 @@ libgcc/ChangeLog:
 
 	* config/sh/lib1funcs.S (L_movmem_i4): Skip for __sh1__.
 
---- a/gcc-14.3.0/gcc/config/sh/sh.h
-+++ b/gcc-14.3.0/gcc/config/sh/sh.h
+--- a/gcc-14.4.0/gcc/config/sh/sh.h
++++ b/gcc-14.4.0/gcc/config/sh/sh.h
 @@ -1863,6 +1863,18 @@
  #if (defined CRT_BEGIN || defined CRT_END)
  /* SH constant pool breaks the devices in crtstuff.c to control section
@@ -56,8 +56,8 @@ libgcc/ChangeLog:
  #endif /* (defined CRT_BEGIN || defined CRT_END) */
  
  #endif /* ! GCC_SH_H */
---- a/gcc-14.3.0/libgcc/config/sh/lib1funcs.S
-+++ b/gcc-14.3.0/libgcc/config/sh/lib1funcs.S
+--- a/gcc-14.4.0/libgcc/config/sh/lib1funcs.S
++++ b/gcc-14.4.0/libgcc/config/sh/lib1funcs.S
 @@ -893,7 +893,8 @@
  	ENDFUNC(GLOBAL(movmem))
  #endif
